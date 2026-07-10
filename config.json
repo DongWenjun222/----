@@ -1,0 +1,52 @@
+{
+  // 回测品种。
+  // 默认 "all" 表示回测 futures_roll_yield/presets.py 里的内置全品种。
+  // 如果只想跑部分品种，可以改成数组，例如：
+  // "symbols": ["RB.SHF", "CU.SHF", "TA.CZC"]
+  "symbols": "all",
+
+  // 回测开始日期，格式 YYYY-MM-DD。
+  // 建议从流动性和数据质量都比较稳定的年份开始，例如 2015-01-01。
+  "start": "2015-01-01",
+
+  // 回测结束日期，格式 YYYY-MM-DD。
+  // 可以改成你当前希望统计到的日期。
+  "end": "2026-07-10",
+
+  // 展期规则：
+  // fixed  = 到期前固定交易日数换月；
+  // volume = 下一合约成交量连续超过当前合约后换月；
+  // oi     = 下一合约持仓量连续超过当前合约后换月。
+  "rule": "fixed",
+
+  // fixed 规则参数：
+  // 当前合约最后交易日前 roll_days 个交易日切到下一合约。
+  "roll_days": 5,
+
+  // volume / oi 规则参数：
+  // 下一合约连续 confirm_days 天超过当前合约才确认换月。
+  "confirm_days": 3,
+
+  // 展期收益计算用的价格字段：
+  // settle = 结算价，更适合期货回测；
+  // close  = 收盘价，更贴近盘面价格观察。
+  "price_field": "settle",
+
+  // Excel 汇总结果输出路径。
+  // 输出表包括 summary、roll_events、daily_positions、daily_nav、annual。
+  "output_excel": "output/roll_yield_report.xlsx",
+
+  // 是否强制重新从 Wind 拉数据：
+  // false = 优先使用 data/cache 下的本地缓存；
+  // true  = 忽略缓存，重新请求 Wind。
+  "refresh": false,
+
+  // 回测图输出路径。
+  "plots": {
+    // 累计展期收益净值曲线。
+    "roll_nav": "output/roll_yield_nav.png",
+
+    // 年度展期收益柱状图。
+    "annual": "output/annual_roll_yield.png"
+  }
+}
